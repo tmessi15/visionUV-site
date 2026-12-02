@@ -1,0 +1,1642 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Anteojos de sol con distintos niveles de filtro UV para acompañarte todos los días. Encontrá tu próximo par en Vision UV.">
+  <title>Vision UV — Mirá el sol de otra manera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #242d27;
+      --muted: #737b73;
+      --green: #355b48;
+      --green-dark: #294a39;
+      --lime: #d7ed9f;
+      --paper: #f6f5f0;
+      --white: #fff;
+      --line: #e6e7df;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .announcement {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 16px;
+      background: var(--green);
+      color: white;
+      font-size: 11px;
+      letter-spacing: .045em;
+      text-align: center;
+    }
+    .announcement strong { color: var(--lime); font-weight: 600; }
+    .site-header {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(6.5vw, 24px);
+      border-bottom: 1px solid rgba(36,45,39,.08);
+    }
+    .brand {
+      font-family: "Manrope", sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.075em;
+    }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; align-items: center; gap: 35px; font-size: 12px; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--green); }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 15px;
+      border: 1px solid #dfe1d9;
+      border-radius: 999px;
+      font-size: 11px;
+      transition: background .2s, border-color .2s;
+    }
+    .header-cta:hover { background: white; border-color: white; }
+
+    .hero {
+      position: relative;
+      min-height: 565px;
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      align-items: center;
+      gap: 4vw;
+      padding: 63px max(9vw, 28px) 68px;
+      overflow: hidden;
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 520px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 23px; height: 1px; background: var(--green); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 23px 0 17px;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(44px, 5.4vw, 72px);
+      font-weight: 500;
+      letter-spacing: -.075em;
+      line-height: 1.02;
+    }
+    h1 em { color: var(--green); font-family: var(--serif); font-weight: 400; }
+    .hero-copy > p {
+      max-width: 390px;
+      margin-bottom: 27px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .button-primary {
+      min-height: 49px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 21px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--green);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background .2s, transform .2s;
+    }
+    .button-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 35px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .trust-item { display: flex; align-items: center; gap: 7px; }
+    .trust-item svg { color: var(--green); }
+    .hero-visual {
+      position: relative;
+      min-height: 405px;
+      border-radius: 48% 48% 4px 4px;
+      background: #e6e5d9;
+      overflow: hidden;
+    }
+    .hero-visual img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 42%; }
+    .hero-visual::after {
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(28,38,31,.27));
+      content: "";
+    }
+    .floating-note {
+      position: absolute;
+      right: -17px;
+      bottom: 42px;
+      z-index: 1;
+      width: 126px;
+      padding: 15px 16px;
+      background: var(--lime);
+      box-shadow: 0 12px 30px rgba(37,54,38,.11);
+      transform: rotate(3deg);
+    }
+    .floating-note strong { display: block; font-family: "Manrope", sans-serif; font-size: 22px; letter-spacing: -.07em; }
+    .floating-note span { color: #536247; font-size: 9px; }
+    .section { padding: 82px max(9vw, 28px); }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 31px;
+    }
+    .section-heading h2 {
+      margin: 12px 0 0;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(30px, 3.5vw, 43px);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: 1.1;
+    }
+    .section-heading > p { max-width: 265px; margin-bottom: 3px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
+    .product-card { min-width: 0; }
+    .product-image {
+      position: relative;
+      aspect-ratio: 1 / 1.05;
+      margin-bottom: 16px;
+      overflow: hidden;
+      background: #e9e7dc;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+    .product-card:hover .product-image img { transform: scale(1.035); }
+    .product-tag {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      padding: 7px 9px;
+      background: rgba(255,255,255,.91);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+    .product-info { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .product-info h3 { margin: 0 0 5px; font-family: "Manrope", sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -.025em; }
+    .product-info p { margin: 0; color: var(--muted); font-size: 10px; }
+    .product-info .product-protection { margin-top: 7px; color: var(--green); font-size: 9px; line-height: 1.5; }
+    .product-info .product-tagline { margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .product-price { padding-top: 2px; white-space: nowrap; font-size: 13px; font-weight: 700; }
+    .uv-disclaimer { margin: -15px 0 22px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .product-buy {
+      width: 100%;
+      min-height: 43px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding: 0 13px;
+      border: 1px solid #d8dcd3;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .product-buy:hover { border-color: var(--green); background: var(--green); color: white; }
+    .promise-band {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 31px max(9vw, 28px);
+      background: #e9ede3;
+    }
+    .promise { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 6px 12px; }
+    .promise + .promise { border-left: 1px solid #d3dbcf; }
+    .promise svg { flex: 0 0 auto; color: var(--green); }
+    .promise strong { display: block; margin-bottom: 3px; font-size: 11px; }
+    .promise span { color: var(--muted); font-size: 9px; }
+    .contact-section { padding: 68px 24px; text-align: center; }
+    .contact-section h2 { margin: 12px 0 9px; font-family: "Manrope", sans-serif; font-size: 34px; font-weight: 500; letter-spacing: -.06em; }
+    .contact-section p { margin-bottom: 19px; color: var(--muted); font-size: 12px; }
+    .whatsapp-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 17px;
+      border: 1px solid #cdd8cd;
+      border-radius: 4px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 600;
+      transition: background .2s;
+    }
+    .whatsapp-button:hover { background: #e9ede3; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px max(6.5vw, 24px);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 9px;
+    }
+    .checkout-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      overflow-y: auto;
+      background: var(--paper);
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform .45s cubic-bezier(.22,.7,.25,1), visibility .45s;
+    }
+    body.checkout-open { overflow: hidden; }
+    body.checkout-open .checkout-panel { transform: translateX(0); visibility: visible; }
+    .checkout-shell { width: min(100%, 1050px); min-height: 100%; padding: 28px 40px 50px; }
+    .checkout-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .back-button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0; border: 0; background: transparent; color: var(--muted); font-size: 11px; }
+    .checkout-content { display: grid; grid-template-columns: 1fr .85fr; gap: 72px; padding-top: 55px; }
+    .checkout-content[aria-hidden="true"] { display: none; }
+    .checkout-content h1 { margin: 14px 0 9px; font-size: clamp(36px, 4vw, 50px); }
+    .checkout-intro { margin-bottom: 28px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .payment-label { margin: 0 0 11px; font-size: 11px; font-weight: 700; }
+    .payment-list { display: grid; gap: 9px; }
+    .payment-option {
+      width: 100%;
+      min-height: 59px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+      text-align: left;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .payment-option:hover, .payment-option.selected { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+    .radio {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      border: 1px solid #b7beb5;
+      border-radius: 50%;
+    }
+    .payment-option.selected .radio { border: 4px solid var(--green); }
+    .payment-icon { width: 31px; height: 27px; display: grid; place-items: center; border-radius: 3px; background: #f1f3ed; color: var(--green); font-size: 10px; font-weight: 800; }
+    .payment-copy { flex: 1; }
+    .payment-copy strong { display: block; margin-bottom: 3px; font-size: 11px; }
+    .payment-copy span { color: var(--muted); font-size: 9px; }
+    .payment-mark { color: var(--muted); font-size: 9px; font-weight: 600; }
+    .continue-button { width: 100%; margin-top: 17px; }
+    .secure-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; color: var(--muted); font-size: 9px; }
+    .order-card { align-self: start; padding: 19px; border: 1px solid var(--line); background: white; }
+    .order-card > h2 { margin-bottom: 15px; font-size: 11px; }
+    .order-product { display: flex; gap: 13px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .order-product img { width: 75px; height: 82px; object-fit: cover; background: #e9e7dc; }
+    .order-product-info { flex: 1; padding-top: 4px; }
+    .order-product-info strong { display: block; margin-bottom: 5px; font-size: 11px; }
+    .order-product-info span { color: var(--muted); font-size: 9px; }
+    .order-product-price { padding-top: 4px; white-space: nowrap; font-size: 10px; font-weight: 700; }
+    .order-offers { display: grid; gap: 9px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .offer-option { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
+    .offer-option input { width: 15px; height: 15px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--green); }
+    .offer-copy { flex: 1; }
+    .offer-copy strong { display: block; margin-bottom: 3px; font-size: 10px; }
+    .offer-copy small { display: block; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .offer-badge { padding: 4px 6px; background: #edf2e8; color: var(--green); font-size: 8px; font-weight: 700; }
+    .offer-detail { padding: 2px 0 1px 24px; }
+    .offer-detail[hidden] { display: none; }
+    .offer-detail label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 9px; }
+    .offer-detail select { width: 100%; min-height: 35px; padding: 0 9px; border: 1px solid var(--line); border-radius: 3px; background: white; color: var(--ink); font: inherit; font-size: 10px; }
+    .order-addition { display: flex; justify-content: space-between; gap: 10px; padding-top: 8px; font-size: 9px; }
+    .order-addition[hidden] { display: none; }
+    .order-addition strong { white-space: nowrap; font-size: 9px; }
+    .order-addition.discount { color: var(--green); }
+    .order-total { display: flex; justify-content: space-between; padding-top: 15px; font-size: 11px; font-weight: 700; }
+    .order-caption { margin: 9px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .payment-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-left: 2px solid var(--green);
+      background: #edf2e8;
+      color: #405144;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+    .payment-feedback.visible { display: block; }
+    .delivery-stage {
+      display: none;
+      max-width: 650px;
+      margin: 0 auto;
+      padding-top: 55px;
+    }
+    .delivery-stage.visible {
+      display: block;
+      animation: transfer-enter .32s ease-out both;
+    }
+    .delivery-stage h1 { margin: 23px 0 10px; font-size: clamp(38px, 5vw, 56px); }
+    .delivery-intro { margin-bottom: 20px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .delivery-form { padding: 18px; border: 1px solid var(--line); background: white; }
+    .delivery-form h2 { margin: 0 0 13px; font-size: 11px; }
+    .delivery-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .delivery-field.full-width { grid-column: 1 / -1; }
+    .delivery-field label { display: block; margin-bottom: 5px; font-size: 9px; font-weight: 600; }
+    .delivery-field input {
+      width: 100%;
+      min-height: 39px;
+      padding: 0 10px;
+      border: 1px solid #dfe1d9;
+      border-radius: 3px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 11px;
+    }
+    .delivery-field input:focus { outline: 2px solid rgba(53,91,72,.25); border-color: var(--green); }
+    .delivery-type-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 15px; }
+    .delivery-type-fieldset { margin-top: 17px; }
+    .delivery-type-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fbfcf8;
+      cursor: pointer;
+    }
+    .delivery-type-option.selected { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+    .delivery-type-option input { margin: 2px 0 0; accent-color: var(--green); }
+    .delivery-type-option strong { display: block; margin-bottom: 3px; font-size: 10px; }
+    .delivery-type-option small { color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .delivery-conditional-fields[hidden] { display: none; }
+    .delivery-data-note { margin: 13px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .delivery-submit { width: 100%; margin-top: 15px; }
+    .delivery-summary { margin: 10px 0 16px; padding: 10px 12px; border-left: 2px solid var(--green); background: #edf2e8; color: #405144; font-size: 10px; line-height: 1.6; }
+    .delivery-summary:empty { display: none; }
+    .transfer-stage {
+      display: none;
+      max-width: 560px;
+      margin: 0 auto;
+      padding-top: 55px;
+    }
+    .transfer-stage.visible {
+      display: block;
+      animation: transfer-enter .32s ease-out both;
+    }
+    .transfer-stage h1 { margin: 23px 0 10px; font-size: clamp(38px, 5vw, 56px); }
+    .transfer-intro { margin-bottom: 27px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .transfer-summary { padding: 21px; border: 1px solid var(--line); background: white; }
+    .transfer-product-name { display: flex; justify-content: space-between; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .transfer-product-name span:last-child { color: var(--muted); text-align: right; }
+    .transfer-addons { margin: 11px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; white-space: pre-line; }
+    .transfer-addons[hidden] { display: none; }
+    .transfer-total { display: flex; align-items: end; justify-content: space-between; gap: 16px; padding: 18px 0; }
+    .transfer-total span { font-size: 12px; font-weight: 600; }
+    .transfer-total strong { font-family: "Manrope", sans-serif; font-size: 27px; letter-spacing: -.05em; }
+    .alias-label { margin: 0 0 8px; font-size: 10px; font-weight: 700; }
+    .alias-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid #dfe4d8; background: #f7f8f3; }
+    .alias-value { color: var(--green-dark); font-family: "Manrope", sans-serif; font-size: 16px; font-weight: 700; user-select: all; }
+    .copy-alias {
+      flex: 0 0 auto;
+      padding: 9px 11px;
+      border: 1px solid #d8dcd3;
+      border-radius: 3px;
+      background: white;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .copy-alias:hover { border-color: var(--green); }
+    .transfer-note { margin: 14px 0 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .transfer-status { min-height: 16px; margin: 9px 0 0; color: var(--green); font-size: 10px; }
+    .paypal-stage {
+      display: none;
+      max-width: 760px;
+      margin: 0 auto;
+      padding-top: 55px;
+    }
+    .paypal-stage.visible {
+      display: block;
+      animation: transfer-enter .32s ease-out both;
+    }
+    .paypal-stage h1 { margin: 23px 0 10px; font-size: clamp(38px, 5vw, 56px); }
+    .paypal-intro { margin-bottom: 22px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .paypal-total { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 18px; padding: 14px 16px; border: 1px solid var(--line); background: white; font-size: 11px; }
+    .paypal-total strong { font-size: 12px; }
+    .paypal-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .paypal-choice { padding: 19px; border: 1px solid var(--line); background: white; }
+    .paypal-choice h2 { margin: 0 0 7px; font-size: 12px; }
+    .paypal-choice > p { min-height: 32px; margin: 0 0 14px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .qr-placeholder {
+      width: 164px;
+      height: 164px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 13px;
+      border: 1px dashed #cbd2c6;
+      background: repeating-linear-gradient(45deg, #f7f8f3, #f7f8f3 8px, #eef1e9 8px, #eef1e9 16px);
+      color: var(--muted);
+      text-align: center;
+    }
+    .qr-placeholder span { max-width: 125px; padding: 8px; background: white; font-size: 9px; font-weight: 700; line-height: 1.5; }
+    .transfer-qr { margin-top: 18px; padding: 16px; border: 1px solid var(--line); background: white; text-align: center; }
+    .transfer-qr h2 { margin: 0 0 7px; font-size: 11px; }
+    .transfer-qr > p { margin: 0 0 12px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .transfer-qr .qr-placeholder { margin-bottom: 0; }
+    .paypal-demo-label { margin: 0; color: #66532f; font-size: 9px; line-height: 1.55; text-align: center; }
+    .paypal-checkout-button {
+      width: 100%;
+      min-height: 42px;
+      margin: 0 0 11px;
+      border: 0;
+      border-radius: 4px;
+      background: #0070ba;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .paypal-checkout-button:hover { background: #005ea6; }
+    .paypal-status { min-height: 30px; margin: 0; color: var(--green); font-size: 9px; line-height: 1.55; }
+    .card-stage {
+      display: none;
+      max-width: 620px;
+      margin: 0 auto;
+      padding-top: 55px;
+    }
+    .card-stage.visible {
+      display: block;
+      animation: transfer-enter .32s ease-out both;
+    }
+    .card-stage h1 { margin: 23px 0 10px; font-size: clamp(38px, 5vw, 56px); }
+    .card-stage-intro { margin-bottom: 20px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .installment-fieldset { margin: 0; padding: 0; border: 0; }
+    .installment-fieldset legend { margin-bottom: 9px; font-size: 11px; font-weight: 700; }
+    .installment-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .installment-option {
+      min-height: 76px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+    }
+    .installment-option.selected { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+    .installment-option input { margin: 2px 0 0; accent-color: var(--green); }
+    .installment-option strong { display: block; margin-bottom: 5px; font-size: 10px; }
+    .installment-option small { color: var(--muted); font-size: 9px; line-height: 1.4; }
+    .card-price-summary { margin: 14px 0 17px; padding: 14px; border: 1px solid var(--line); background: white; }
+    .card-grand-total { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; font-weight: 700; }
+    .installment-result { min-height: 15px; margin: 8px 0 0; color: var(--green); font-size: 10px; }
+    .card-demo-warning { margin: 0 0 16px; padding: 11px 13px; border-left: 2px solid #b68b3b; background: #faf4e8; color: #66532f; font-size: 10px; line-height: 1.6; }
+    .card-form { padding: 17px; border: 1px solid var(--line); background: white; }
+    .card-form h2 { margin: 0 0 13px; font-size: 11px; }
+    .card-fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card-field.full-width { grid-column: 1 / -1; }
+    .card-field label { display: block; margin-bottom: 5px; font-size: 9px; font-weight: 600; }
+    .card-field input {
+      width: 100%;
+      min-height: 39px;
+      padding: 0 10px;
+      border: 1px solid #dfe1d9;
+      border-radius: 3px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 11px;
+    }
+    .card-field input:focus { outline: 2px solid rgba(53,91,72,.25); border-color: var(--green); }
+    .second-card-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 15px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fbfcf8;
+      cursor: pointer;
+    }
+    .second-card-toggle input { width: 15px; height: 15px; flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--green); }
+    .second-card-toggle strong { display: block; margin-bottom: 3px; font-size: 10px; }
+    .second-card-toggle small { color: var(--muted); font-size: 9px; }
+    .second-card-panel {
+      margin-top: 12px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .second-card-panel[hidden] { display: none; }
+    .second-card-panel h3 { margin: 0 0 12px; font-size: 10px; }
+    .second-card-split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0 14px; }
+    .split-summary { padding: 9px 10px; border: 1px solid var(--line); background: #f7f8f3; }
+    .split-summary span { display: block; margin-bottom: 3px; color: var(--muted); font-size: 8px; }
+    .split-summary strong { font-size: 11px; }
+    .second-card-amount-field { margin-bottom: 12px; }
+    .second-card-amount-field label { display: block; margin-bottom: 5px; font-size: 9px; font-weight: 600; }
+    .second-card-amount-field input {
+      width: 100%;
+      min-height: 39px;
+      padding: 0 10px;
+      border: 1px solid #dfe1d9;
+      border-radius: 3px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 11px;
+    }
+    .card-submit { width: 100%; margin-top: 15px; }
+    .card-form-status { min-height: 16px; margin: 9px 0 0; color: var(--green); font-size: 10px; line-height: 1.5; }
+    @keyframes transfer-enter {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 7;
+      max-width: min(380px, calc(100vw - 40px));
+      padding: 13px 16px;
+      border-radius: 4px;
+      background: var(--green-dark);
+      color: white;
+      font-size: 11px;
+      line-height: 1.6;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .site-header { height: 65px; padding: 0 22px; }
+      .nav-links { gap: 17px; }
+      .nav-links a:not(.header-cta) { display: none; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 30px; padding: 54px 25px 48px; }
+      .hero-copy { max-width: 600px; }
+      .hero-copy > p { max-width: 440px; }
+      .hero-visual { width: min(100%, 510px); min-height: 390px; justify-self: center; }
+      .floating-note { right: 10px; bottom: 22px; }
+      .section { padding: 62px 25px; }
+      .promise-band { padding: 25px; }
+      .promise { align-items: flex-start; gap: 8px; padding: 5px 8px; }
+      .promise svg { width: 16px; }
+      .promise span { font-size: 8px; }
+      .checkout-shell { padding: 21px 24px 38px; }
+      .checkout-content { grid-template-columns: 1fr; gap: 28px; padding-top: 35px; }
+      .order-card { grid-row: 1; }
+      .checkout-content h1 { margin-top: 0; }
+    }
+    @media (max-width: 520px) {
+      .announcement { font-size: 9px; }
+      .header-cta { padding: 9px 11px; font-size: 10px; }
+      .hero { padding-top: 43px; }
+      h1 { font-size: 50px; }
+      .hero-visual { min-height: 320px; }
+      .trust-row { flex-wrap: wrap; gap: 12px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .section-heading > p { max-width: 330px; }
+      .product-grid { grid-template-columns: 1fr; gap: 30px; }
+      .product-image { aspect-ratio: 1.15 / 1; }
+      .promise-band { grid-template-columns: 1fr; gap: 12px; }
+      .promise { justify-content: flex-start; padding: 4px 0; }
+      .promise + .promise { border-top: 1px solid #d3dbcf; border-left: 0; padding-top: 14px; }
+      .contact-section h2 { font-size: 29px; }
+      footer { flex-direction: column; padding: 19px 24px; }
+      .checkout-shell { padding-right: 18px; padding-left: 18px; }
+      .checkout-content { gap: 24px; }
+      .installment-options { grid-template-columns: 1fr; }
+      .installment-option { min-height: auto; }
+      .second-card-split { grid-template-columns: 1fr; }
+      .paypal-choice-grid { grid-template-columns: 1fr; }
+      .delivery-fields, .delivery-type-options { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Protegé tu mirada, todos los días <strong>· Envío gratis desde $80.000</strong></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Vision UV, inicio">vision<span>uv</span>.</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#coleccion">Colección</a>
+      <a href="#nosotros">Nuestra protección</a>
+      <a class="header-cta" href="#contacto">¿Tenés una consulta? <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Verano todo el año</span>
+        <h1>Mirá el sol<br>de otra <em>manera.</em></h1>
+        <p>Anteojos con distintos niveles de filtro UV, diseño que acompaña y comodidad para llevarlos puestos de la mañana a la noche.</p>
+        <a class="button-primary" href="#coleccion">Encontrá tus próximos anteojos <span aria-hidden="true">→</span></a>
+        <div class="trust-row">
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.8 7.5 9.5 4.4-1.7 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.7 12 2.2 2.2 4.5-4.5"/></svg>
+            Filtro UV según modelo
+          </span>
+          <span class="trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg>
+            Envíos a todo el país
+          </span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Anteojos de sol de diseño sobre una superficie clara">
+        <div class="floating-note"><strong>Filtro UV</strong><span>Consultá el nivel de cada modelo.</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="coleccion">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">La colección</span>
+          <h2>Tu próximo par<br>está acá.</h2>
+        </div>
+        <p>Diseños versátiles, livianos y listos para acompañarte a donde vayas.</p>
+      </div>
+      <p class="uv-disclaimer">* Porcentajes informados para cada modelo, pendientes de confirmación con el fabricante.</p>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Anteojos de sol modelo Costa, marco clásico">
+            <span class="product-tag">Más elegido</span>
+          </div>
+          <div class="product-info">
+            <div><h3>Costa</h3><p>Negro mate · Unisex</p><p class="product-protection">Filtro UV declarado 95%</p><p class="product-tagline">Ideal para tardes que se alargan.</p></div>
+            <span class="product-price">$54.900</span>
+          </div>
+          <button class="product-buy" type="button" data-product="costa"><span>Elegir este modelo</span><span aria-hidden="true">→</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Anteojos de sol modelo Siena, marco carey">
+            <span class="product-tag">Nuevo</span>
+          </div>
+          <div class="product-info">
+            <div><h3>Siena</h3><p>Carey cálido · Unisex</p><p class="product-protection">Filtro UV declarado: 99%*</p><p class="product-tagline">Ideal para las noches.</p></div>
+            <span class="product-price">$59.900</span>
+          </div>
+          <button class="product-buy" type="button" data-product="siena"><span>Elegir este modelo</span><span aria-hidden="true">→</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Anteojos de sol modelo Sol, diseño liviano">
+            <span class="product-tag">Liviano</span>
+          </div>
+          <div class="product-info">
+            <div><h3>Sol</h3><p>Oliva translúcido · Unisex</p><p class="product-protection">Filtro UV declarado: 80%*</p><p class="product-tagline">Ideal para el día.</p></div>
+            <span class="product-price">$49.900</span>
+          </div>
+          <button class="product-buy" type="button" data-product="sol"><span>Elegir este modelo</span><span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="promise-band" id="nosotros" aria-label="Beneficios">
+      <div class="promise">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.8 7.5 9.5 4.4-1.7 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.7 12 2.2 2.2 4.5-4.5"/></svg>
+        <div><strong>Filtro UV según modelo</strong><span>Consultá el nivel de cada diseño.</span></div>
+      </div>
+      <div class="promise">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg>
+        <div><strong>Envíos a todo el país</strong><span>Recibilos donde estés.</span></div>
+      </div>
+      <div class="promise">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+        <div><strong>Pagá como prefieras</strong><span>Mercado Pago, tarjeta o PayPal.</span></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+      <span class="eyebrow">Estamos para ayudarte</span>
+      <h2>¿Tenés alguna consulta?</h2>
+      <p>Escribinos por WhatsApp y te ayudamos a elegir tu próximo par.</p>
+      <a class="whatsapp-button" href="https://wa.me/?text=Hola%2C%20tengo%20una%20consulta%20sobre%20los%20anteojos%20de%20Vision%20UV." target="_blank" rel="noopener noreferrer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8a11.7 11.7 0 0 0-3.5-8.3ZM12.1 21.6a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 1 1 8.5 4.7Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.3s1 2.6 1.1 2.8c.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.4Z"/></svg>
+        Consultar por WhatsApp <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#" aria-label="Vision UV, inicio">vision<span>uv</span>.</a>
+    <span>© 2026 Vision UV. Todos los derechos reservados.</span>
+    <span>Diseñado para mirar más lejos.</span>
+  </footer>
+
+  <section class="checkout-panel" id="checkout" aria-labelledby="checkout-title" aria-hidden="true">
+    <div class="checkout-shell">
+      <div class="checkout-top">
+        <button class="back-button" id="back-button" type="button"><span aria-hidden="true">←</span> Volver a la colección</button>
+        <a class="brand" href="#" aria-label="Vision UV">vision<span>uv</span>.</a>
+      </div>
+      <div class="checkout-content">
+        <div>
+          <span class="eyebrow">Un último paso</span>
+          <h1 id="checkout-title">Elegí cómo<br>querés pagar.</h1>
+          <p class="checkout-intro">Seleccioná el método de pago que te quede más cómodo.</p>
+          <p class="payment-label">Método de pago</p>
+          <div class="payment-list" role="radiogroup" aria-label="Método de pago">
+            <button class="payment-option" type="button" role="radio" aria-checked="false" data-payment="Mercado Pago">
+              <span class="radio" aria-hidden="true"></span><span class="payment-icon" aria-hidden="true">MP</span>
+              <span class="payment-copy"><strong>Mercado Pago</strong><span>Pagá con tu cuenta o dinero en cuenta</span></span><span class="payment-mark">MERCADO PAGO</span>
+            </button>
+            <button class="payment-option" type="button" role="radio" aria-checked="false" data-payment="Tarjeta de crédito">
+              <span class="radio" aria-hidden="true"></span><span class="payment-icon" aria-hidden="true">••</span>
+              <span class="payment-copy"><strong>Tarjeta de crédito</strong><span>Visa, Mastercard y otras tarjetas</span></span><span class="payment-mark">VISA · MC</span>
+            </button>
+            <button class="payment-option" type="button" role="radio" aria-checked="false" data-payment="PayPal">
+              <span class="radio" aria-hidden="true"></span><span class="payment-icon" aria-hidden="true">P</span>
+              <span class="payment-copy"><strong>PayPal</strong><span>Pagá de forma segura con PayPal</span></span><span class="payment-mark">PAYPAL</span>
+            </button>
+          </div>
+          <button class="button-primary continue-button" id="continue-button" type="button">Continuar con el pago <span aria-hidden="true">→</span></button>
+          <p class="secure-note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            Tus datos de pago se mantienen protegidos.
+          </p>
+          <div class="payment-feedback" id="payment-feedback" role="status"></div>
+        </div>
+        <aside class="order-card" aria-label="Resumen del pedido">
+          <h2>Tu elección</h2>
+          <div class="order-product">
+            <img id="order-image" src="" alt="">
+            <div class="order-product-info"><strong id="order-name"></strong><span id="order-description"></span></div>
+            <span class="order-product-price" id="order-price"></span>
+          </div>
+          <div class="order-offers" aria-label="Ofertas para agregar al pedido">
+            <label class="offer-option" for="add-second-pair">
+              <input id="add-second-pair" type="checkbox">
+              <span class="offer-copy"><strong>Agregar un segundo par</strong><small>Elegí otro modelo y obtené un 40% de descuento en ese segundo par.</small></span>
+              <span class="offer-badge">40% OFF</span>
+            </label>
+            <div class="offer-detail" id="second-pair-field" hidden>
+              <label for="second-pair-select">Elegí el segundo modelo</label>
+              <select id="second-pair-select"></select>
+            </div>
+            <label class="offer-option" for="add-cleaner">
+              <input id="add-cleaner" type="checkbox">
+              <span class="offer-copy"><strong>Agregar líquido para anteojos</strong><small>Solución de limpieza para tus lentes.</small></span>
+              <span class="offer-badge">+$8.000</span>
+            </label>
+          </div>
+          <div class="order-addition" id="second-pair-row" hidden><span id="second-pair-summary"></span><strong id="second-pair-price"></strong></div>
+          <div class="order-addition discount" id="second-pair-discount-row" hidden><span id="second-pair-discount-label"></span><strong id="second-pair-discount"></strong></div>
+          <div class="order-addition" id="cleaner-row" hidden><span>Líquido para anteojos</span><strong>$8.000</strong></div>
+          <div class="order-total"><span>Total de productos</span><span id="order-total"></span></div>
+          <p class="order-caption">El envío, si aplica, se coordina aparte.</p>
+        </aside>
+      </div>
+      <section class="delivery-stage" id="delivery-stage" aria-labelledby="delivery-title" aria-hidden="true">
+        <button class="back-button" id="delivery-back-button" type="button"><span aria-hidden="true">←</span> Volver a métodos de pago</button>
+        <span class="eyebrow">Antes de pagar</span>
+        <h1 id="delivery-title">¿Dónde recibís tu pedido?</h1>
+        <p class="delivery-intro">Completá los datos de contacto y elegí si preferís recibirlo en tu domicilio o retirarlo en una sucursal del correo.</p>
+        <form class="delivery-form" id="delivery-form">
+          <h2>Datos de contacto</h2>
+          <div class="delivery-fields">
+            <div class="delivery-field">
+              <label for="delivery-recipient">Nombre y apellido</label>
+              <input id="delivery-recipient" name="recipient" type="text" autocomplete="name" required>
+            </div>
+            <div class="delivery-field">
+              <label for="delivery-phone">Teléfono de contacto</label>
+              <input id="delivery-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            </div>
+          </div>
+          <fieldset class="installment-fieldset delivery-type-fieldset">
+            <legend>¿Cómo querés recibirlo?</legend>
+            <div class="delivery-type-options">
+              <label class="delivery-type-option" for="delivery-type-home">
+                <input id="delivery-type-home" name="delivery-type" type="radio" value="home" required>
+                <span><strong>Envío a domicilio</strong><small>Indicá la dirección donde querés recibir el pedido.</small></span>
+              </label>
+              <label class="delivery-type-option" for="delivery-type-branch">
+                <input id="delivery-type-branch" name="delivery-type" type="radio" value="branch" required>
+                <span><strong>Retiro en sucursal del correo</strong><small>Escribí la sucursal o punto de retiro que te quede cómodo.</small></span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="delivery-conditional-fields" id="delivery-home-fields" hidden>
+            <div class="delivery-fields">
+              <div class="delivery-field">
+                <label for="delivery-street">Calle</label>
+                <input id="delivery-street" name="street" type="text" autocomplete="address-line1">
+              </div>
+              <div class="delivery-field">
+                <label for="delivery-number">Número</label>
+                <input id="delivery-number" name="street-number" type="text" inputmode="numeric">
+              </div>
+              <div class="delivery-field">
+                <label for="delivery-apartment">Piso / departamento (opcional)</label>
+                <input id="delivery-apartment" name="apartment" type="text" autocomplete="address-line2">
+              </div>
+              <div class="delivery-field">
+                <label for="delivery-postal-code">Código postal</label>
+                <input id="delivery-postal-code" name="postal-code" type="text" autocomplete="postal-code" required>
+              </div>
+              <div class="delivery-field">
+                <label for="delivery-city">Localidad</label>
+                <input id="delivery-city" name="city" type="text" autocomplete="address-level2" required>
+              </div>
+              <div class="delivery-field">
+                <label for="delivery-province">Provincia</label>
+                <input id="delivery-province" name="province" type="text" autocomplete="address-level1" required>
+              </div>
+            </div>
+          </div>
+          <div class="delivery-conditional-fields" id="delivery-branch-fields" hidden>
+            <div class="delivery-fields">
+              <div class="delivery-field full-width">
+                <label for="delivery-branch-name">Nombre o dirección de la sucursal</label>
+                <input id="delivery-branch-name" name="branch" type="text">
+              </div>
+              <div class="delivery-field">
+                <label for="delivery-branch-postal-code">Código postal</label>
+                <input id="delivery-branch-postal-code" name="branch-postal-code" type="text" autocomplete="postal-code">
+              </div>
+              <div class="delivery-field">
+                <label for="delivery-branch-city">Localidad y provincia</label>
+                <input id="delivery-branch-city" name="branch-city" type="text">
+              </div>
+            </div>
+            <p class="delivery-data-note">Indicá una sucursal o punto de retiro cercano; el prototipo no busca sucursales automáticamente.</p>
+          </div>
+          <p class="delivery-data-note">Prototipo: estos datos no se guardan ni se envían. Se solicitarán de nuevo al conectar el servicio de envíos.</p>
+          <button class="button-primary delivery-submit" type="submit">Continuar al pago <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+      <section class="transfer-stage" id="transfer-stage" aria-labelledby="transfer-title" aria-hidden="true">
+        <button class="back-button" id="payment-back-button" type="button"><span aria-hidden="true">←</span> Volver a métodos de pago</button>
+        <span class="eyebrow">Transferencia por Mercado Pago</span>
+        <h1 id="transfer-title">Ya casi es tuyo.</h1>
+        <p class="transfer-intro">Transferí el importe indicado al alias de Vision UV para completar tu compra.</p>
+        <div class="transfer-summary">
+          <div class="transfer-product-name"><strong id="transfer-product"></strong><span>Filtro UV según modelo</span></div>
+          <p class="delivery-summary" id="transfer-delivery-summary"></p>
+          <p class="transfer-addons" id="transfer-addons" hidden></p>
+          <div class="transfer-total"><span>Total a transferir</span><strong id="transfer-price"></strong></div>
+          <p class="alias-label">Alias de Mercado Pago</p>
+          <div class="alias-box">
+            <code class="alias-value" id="payment-alias">visionUV.crack</code>
+            <button class="copy-alias" id="copy-alias" type="button">Copiar alias</button>
+          </div>
+          <div class="transfer-qr">
+            <h2>También podés transferir con QR</h2>
+            <p>El QR oficial de Mercado Pago se agregará acá. Mientras tanto, podés copiar el alias.</p>
+            <div class="qr-placeholder" role="img" aria-label="Espacio reservado para el QR oficial de transferencia de Mercado Pago">
+              <span>QR de transferencia<br>pendiente de configurar</span>
+            </div>
+          </div>
+          <p class="transfer-note">El total incluye los productos y promociones elegidos; el envío, si aplica, se coordina aparte. Guardá el comprobante de la transferencia.</p>
+          <p class="transfer-status" id="transfer-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="paypal-stage" id="paypal-stage" aria-labelledby="paypal-title" aria-hidden="true">
+        <button class="back-button" id="paypal-back-button" type="button"><span aria-hidden="true">←</span> Volver a métodos de pago</button>
+        <span class="eyebrow">Pago seguro con PayPal</span>
+        <h1 id="paypal-title">Elegí cómo pagar.</h1>
+        <p class="paypal-intro">Elegí cómo pagar. El QR y el checkout de PayPal se habilitarán cuando conectes tu enlace de cobro.</p>
+        <p class="delivery-summary" id="paypal-delivery-summary"></p>
+        <div class="paypal-total"><span>Total de tu compra</span><strong id="paypal-total"></strong></div>
+        <div class="paypal-choice-grid">
+          <div class="paypal-choice">
+            <h2>Escanear código QR</h2>
+            <p>Al configurar el enlace de cobro, este QR permitirá abrir el pago desde tu celular.</p>
+            <div class="paypal-qr-placeholder qr-placeholder" role="img" aria-label="Vista previa de QR de demostración, todavía no escaneable">
+              <span>QR de PayPal<br>pendiente de configurar</span>
+            </div>
+            <p class="paypal-demo-label">Demostración: conectá tu enlace de cobro para generar un QR válido.</p>
+          </div>
+          <div class="paypal-choice">
+            <h2>Usar PayPal o una tarjeta</h2>
+            <p>Con el checkout configurado, podrás iniciar sesión o usar una tarjeta en PayPal, sin ingresar datos aquí.</p>
+            <button class="paypal-checkout-button" id="paypal-checkout-button" type="button">Continuar con PayPal</button>
+            <p class="paypal-status" id="paypal-status" role="status" aria-live="polite">Demostración: falta configurar el enlace de checkout de PayPal.</p>
+          </div>
+        </div>
+      </section>
+      <section class="card-stage" id="card-stage" aria-labelledby="card-title" aria-hidden="true">
+        <button class="back-button" id="card-back-button" type="button"><span aria-hidden="true">←</span> Volver a métodos de pago</button>
+        <span class="eyebrow">Pago con tarjeta de crédito</span>
+        <h1 id="card-title">Elegí tus cuotas.</h1>
+        <p class="card-stage-intro">Elegí 1, 3, 6 o 9 cuotas. En 1 cuota pagás el total sin recargo; en 3, 6 o 9 se suma un 5%.</p>
+        <p class="delivery-summary" id="card-delivery-summary"></p>
+        <fieldset class="installment-fieldset">
+          <legend>¿En cuántas cuotas querés pagar?</legend>
+          <div class="installment-options">
+            <label class="installment-option" for="installments-1">
+              <input id="installments-1" type="radio" name="installments" value="1">
+              <span><strong>1 cuota</strong><small id="installment-price-1"></small></span>
+            </label>
+            <label class="installment-option" for="installments-3">
+              <input id="installments-3" type="radio" name="installments" value="3">
+              <span><strong>3 cuotas</strong><small id="installment-price-3"></small></span>
+            </label>
+            <label class="installment-option" for="installments-6">
+              <input id="installments-6" type="radio" name="installments" value="6">
+              <span><strong>6 cuotas</strong><small id="installment-price-6"></small></span>
+            </label>
+            <label class="installment-option" for="installments-9">
+              <input id="installments-9" type="radio" name="installments" value="9">
+              <span><strong>9 cuotas</strong><small id="installment-price-9"></small></span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="card-price-summary" aria-label="Detalle del precio con tarjeta">
+          <div class="card-grand-total"><span>Total a pagar</span><strong id="card-total">Elegí una opción</strong></div>
+          <p class="installment-result" id="installment-result" role="status" aria-live="polite">Elegí una opción para ver el detalle de las cuotas.</p>
+        </div>
+        <p class="card-demo-warning">Prototipo sin pasarela de pago: no ingreses datos reales. Este formulario no procesa, guarda ni envía información de tarjetas.</p>
+        <form class="card-form" id="card-form" autocomplete="off">
+          <h2>Datos de la tarjeta</h2>
+          <div class="card-fields-grid">
+            <div class="card-field full-width">
+              <label for="card-number">Número de tarjeta</label>
+              <input id="card-number" type="text" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="19" required>
+            </div>
+            <div class="card-field full-width">
+              <label for="card-holder">Nombre que figura en la tarjeta</label>
+              <input id="card-holder" type="text" autocomplete="off" placeholder="Nombre y apellido" required>
+            </div>
+            <div class="card-field">
+              <label for="card-expiration">Vencimiento</label>
+              <input id="card-expiration" type="text" inputmode="numeric" autocomplete="off" placeholder="MM/AA" maxlength="5" required>
+            </div>
+            <div class="card-field">
+              <label for="card-security-code">Código de seguridad</label>
+              <input id="card-security-code" type="text" inputmode="numeric" autocomplete="off" placeholder="CVV" maxlength="4" required>
+            </div>
+          </div>
+          <label class="second-card-toggle" for="use-second-card">
+            <input id="use-second-card" type="checkbox">
+            <span><strong>Utilizar una segunda tarjeta</strong><small>Dividí el pago entre dos tarjetas.</small></span>
+          </label>
+          <div class="second-card-panel" id="second-card-panel" hidden>
+            <h3>Datos de la segunda tarjeta</h3>
+            <div class="second-card-amount-field">
+              <label for="second-card-amount">Importe a pagar con la segunda tarjeta</label>
+              <input id="second-card-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+            </div>
+            <div class="second-card-split" aria-live="polite">
+              <div class="split-summary"><span>Primera tarjeta</span><strong id="first-card-amount">$0</strong></div>
+              <div class="split-summary"><span>Segunda tarjeta</span><strong id="second-card-split-amount">$0</strong></div>
+              <div class="split-summary" id="third-card-split-summary" hidden><span>Tercera tarjeta</span><strong id="third-card-split-amount">$0</strong></div>
+            </div>
+            <div class="card-fields-grid">
+              <div class="card-field full-width">
+                <label for="second-card-number">Número de tarjeta</label>
+                <input id="second-card-number" type="text" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="19">
+              </div>
+              <div class="card-field full-width">
+                <label for="second-card-holder">Nombre que figura en la tarjeta</label>
+                <input id="second-card-holder" type="text" autocomplete="off" placeholder="Nombre y apellido">
+              </div>
+              <div class="card-field">
+                <label for="second-card-expiration">Vencimiento</label>
+                <input id="second-card-expiration" type="text" inputmode="numeric" autocomplete="off" placeholder="MM/AA" maxlength="5">
+              </div>
+              <div class="card-field">
+                <label for="second-card-security-code">Código de seguridad</label>
+                <input id="second-card-security-code" type="text" inputmode="numeric" autocomplete="off" placeholder="CVV" maxlength="4">
+              </div>
+            </div>
+            <label class="second-card-toggle" for="use-third-card" id="third-card-toggle" hidden>
+              <input id="use-third-card" type="checkbox">
+              <span><strong>Utilizar una tercera tarjeta</strong><small>Dividí el pago entre tres tarjetas.</small></span>
+            </label>
+            <div class="second-card-panel" id="third-card-panel" hidden>
+              <h3>Datos de la tercera tarjeta</h3>
+              <div class="second-card-amount-field">
+                <label for="third-card-amount">Importe a pagar con la tercera tarjeta</label>
+                <input id="third-card-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+              </div>
+              <div class="card-fields-grid">
+                <div class="card-field full-width">
+                  <label for="third-card-number">Número de tarjeta</label>
+                  <input id="third-card-number" type="text" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="19">
+                </div>
+                <div class="card-field full-width">
+                  <label for="third-card-holder">Nombre que figura en la tarjeta</label>
+                  <input id="third-card-holder" type="text" autocomplete="off" placeholder="Nombre y apellido">
+                </div>
+                <div class="card-field">
+                  <label for="third-card-expiration">Vencimiento</label>
+                  <input id="third-card-expiration" type="text" inputmode="numeric" autocomplete="off" placeholder="MM/AA" maxlength="5">
+                </div>
+                <div class="card-field">
+                  <label for="third-card-security-code">Código de seguridad</label>
+                  <input id="third-card-security-code" type="text" inputmode="numeric" autocomplete="off" placeholder="CVV" maxlength="4">
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="button-primary card-submit" type="submit">Confirmar datos (demo) <span aria-hidden="true">→</span></button>
+          <p class="card-form-status" id="card-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const products = {
+        costa: {
+          name: "Costa",
+          description: "Negro mate · Unisex",
+          price: 54900,
+          image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=85",
+          alt: "Anteojos de sol modelo Costa"
+        },
+        siena: {
+          name: "Siena",
+          description: "Carey cálido · Unisex",
+          price: 59900,
+          image: "https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=800&q=85",
+          alt: "Anteojos de sol modelo Siena"
+        },
+        sol: {
+          name: "Sol",
+          description: "Oliva translúcido · Unisex",
+          price: 49900,
+          image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=85",
+          alt: "Anteojos de sol modelo Sol"
+        }
+      };
+      const checkout = document.getElementById("checkout");
+      const feedback = document.getElementById("payment-feedback");
+      const checkoutContent = document.querySelector(".checkout-content");
+      const deliveryStage = document.getElementById("delivery-stage");
+      const deliveryForm = document.getElementById("delivery-form");
+      const transferStage = document.getElementById("transfer-stage");
+      const paypalStage = document.getElementById("paypal-stage");
+      const cardStage = document.getElementById("card-stage");
+      const cardForm = document.getElementById("card-form");
+      const toast = document.getElementById("toast");
+      const secondPairCheckbox = document.getElementById("add-second-pair");
+      const secondPairField = document.getElementById("second-pair-field");
+      const secondPairSelect = document.getElementById("second-pair-select");
+      const cleanerCheckbox = document.getElementById("add-cleaner");
+      let selectedProduct = null;
+      let selectedPayment = null;
+      let selectedInstallment = null;
+      let selectedCardTotal = 0;
+      let deliverySummary = "";
+      let toastTimer;
+
+      function formatPrice(price) {
+        return "$" + price.toLocaleString("es-AR");
+      }
+
+      function formatInstallmentPrice(price) {
+        return "$" + price.toLocaleString("es-AR", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function calculateInstallmentTotal(basePrice, installments) {
+        return basePrice + (installments === 1 ? 0 : Math.round(basePrice * 0.05));
+      }
+
+      function resetDeliveryForm() {
+        deliveryForm.reset();
+        document.getElementById("delivery-home-fields").hidden = true;
+        document.getElementById("delivery-branch-fields").hidden = true;
+        document.querySelectorAll(".delivery-type-option").forEach(function (option) {
+          option.classList.remove("selected");
+        });
+        document.querySelectorAll("#delivery-home-fields input, #delivery-branch-fields input").forEach(function (input) {
+          input.required = false;
+        });
+        deliverySummary = "";
+      }
+
+      function updateDeliveryType() {
+        const deliveryType = deliveryForm.elements["delivery-type"].value;
+        const isHomeDelivery = deliveryType === "home";
+        const isBranchPickup = deliveryType === "branch";
+        const homeFields = document.getElementById("delivery-home-fields");
+        const branchFields = document.getElementById("delivery-branch-fields");
+
+        homeFields.hidden = !isHomeDelivery;
+        branchFields.hidden = !isBranchPickup;
+        document.querySelectorAll("#delivery-home-fields input, #delivery-branch-fields input").forEach(function (input) {
+          input.required = input.closest(".delivery-conditional-fields") === homeFields
+            ? isHomeDelivery && input.id !== "delivery-apartment"
+            : isBranchPickup;
+        });
+        document.querySelectorAll(".delivery-type-option").forEach(function (option) {
+          option.classList.toggle("selected", option.querySelector("input").checked);
+        });
+      }
+
+      function clearCardForm() {
+        cardForm.reset();
+        selectedInstallment = null;
+        selectedCardTotal = 0;
+        document.getElementById("use-second-card").checked = false;
+        document.getElementById("second-card-panel").hidden = true;
+        document.getElementById("use-third-card").checked = false;
+        document.getElementById("third-card-toggle").hidden = true;
+        document.getElementById("third-card-panel").hidden = true;
+        document.getElementById("third-card-split-summary").hidden = true;
+        document.querySelectorAll("#second-card-panel input").forEach(function (input) {
+          input.required = false;
+        });
+        document.querySelectorAll("#third-card-panel input").forEach(function (input) {
+          input.required = false;
+        });
+        document.getElementById("first-card-amount").textContent = "$0";
+        document.getElementById("second-card-split-amount").textContent = "$0";
+        document.querySelectorAll(".installment-option").forEach(function (option) {
+          option.classList.remove("selected");
+        });
+        document.getElementById("card-total").textContent = "Elegí una opción";
+        document.getElementById("installment-result").textContent = "Elegí una opción para ver el total a pagar.";
+        document.getElementById("card-form-status").textContent = "";
+      }
+
+      function updateOrderSummary() {
+        if (!selectedProduct) {
+          return 0;
+        }
+
+        const secondProduct = secondPairCheckbox.checked ? products[secondPairSelect.value] : null;
+        const cleanerPrice = cleanerCheckbox.checked ? 8000 : 0;
+        let discount = 0;
+        let subtotal = selectedProduct.price;
+
+        if (secondProduct) {
+          subtotal += secondProduct.price;
+          discount = Math.round(secondProduct.price * 0.4);
+          document.getElementById("second-pair-row").hidden = false;
+          document.getElementById("second-pair-summary").textContent = "Segundo par: " + secondProduct.name;
+          document.getElementById("second-pair-price").textContent = formatPrice(secondProduct.price);
+          document.getElementById("second-pair-discount-row").hidden = false;
+          document.getElementById("second-pair-discount-label").textContent =
+            "Descuento 40% · " + secondProduct.name;
+          document.getElementById("second-pair-discount").textContent = "−" + formatPrice(discount);
+        } else {
+          document.getElementById("second-pair-row").hidden = true;
+          document.getElementById("second-pair-discount-row").hidden = true;
+        }
+
+        secondPairField.hidden = !secondPairCheckbox.checked;
+        document.getElementById("cleaner-row").hidden = !cleanerCheckbox.checked;
+        const total = subtotal - discount + cleanerPrice;
+        document.getElementById("order-total").textContent = formatPrice(total);
+        return total;
+      }
+
+      function closeCheckout() {
+        document.body.classList.remove("checkout-open");
+        checkout.setAttribute("aria-hidden", "true");
+        checkoutContent.setAttribute("aria-hidden", "false");
+        deliveryStage.classList.remove("visible");
+        deliveryStage.setAttribute("aria-hidden", "true");
+        transferStage.classList.remove("visible");
+        transferStage.setAttribute("aria-hidden", "true");
+        paypalStage.classList.remove("visible");
+        paypalStage.setAttribute("aria-hidden", "true");
+        cardStage.classList.remove("visible");
+        cardStage.setAttribute("aria-hidden", "true");
+        clearCardForm();
+        resetDeliveryForm();
+        document.getElementById("transfer-delivery-summary").textContent = "";
+        document.getElementById("card-delivery-summary").textContent = "";
+        document.getElementById("paypal-delivery-summary").textContent = "";
+        feedback.classList.remove("visible");
+        document.getElementById("continue-button").focus();
+      }
+
+      function showTransferStage() {
+        deliveryStage.classList.remove("visible");
+        deliveryStage.setAttribute("aria-hidden", "true");
+        paypalStage.classList.remove("visible");
+        paypalStage.setAttribute("aria-hidden", "true");
+        cardStage.classList.remove("visible");
+        cardStage.setAttribute("aria-hidden", "true");
+        document.getElementById("transfer-product").textContent = selectedProduct.name + " · " + selectedProduct.description;
+        document.getElementById("transfer-price").textContent = formatPrice(updateOrderSummary());
+        document.getElementById("transfer-delivery-summary").textContent = deliverySummary;
+        const transferAddons = [];
+        if (secondPairCheckbox.checked) {
+          const secondProduct = products[secondPairSelect.value];
+          transferAddons.push("Segundo par: " + secondProduct.name + " · 40% de descuento aplicado.");
+        }
+        if (cleanerCheckbox.checked) {
+          transferAddons.push("Líquido para anteojos: " + formatPrice(8000));
+        }
+        const transferAddonsElement = document.getElementById("transfer-addons");
+        transferAddonsElement.textContent = transferAddons.join("\n");
+        transferAddonsElement.hidden = transferAddons.length === 0;
+        document.getElementById("transfer-status").textContent = "";
+        checkoutContent.setAttribute("aria-hidden", "true");
+        transferStage.setAttribute("aria-hidden", "false");
+        transferStage.classList.remove("visible");
+        window.requestAnimationFrame(function () {
+          transferStage.classList.add("visible");
+          document.getElementById("payment-back-button").focus();
+        });
+      }
+
+      function showCardStage() {
+        const basePrice = updateOrderSummary();
+        [1, 3, 6, 9].forEach(function (installments) {
+          const financedTotal = calculateInstallmentTotal(basePrice, installments);
+          document.getElementById("installment-price-" + installments).textContent =
+            formatInstallmentPrice(financedTotal / installments) +
+            (installments === 1 ? " total" : " por cuota");
+        });
+        clearCardForm();
+        document.getElementById("card-delivery-summary").textContent = deliverySummary;
+        checkoutContent.setAttribute("aria-hidden", "true");
+        deliveryStage.classList.remove("visible");
+        deliveryStage.setAttribute("aria-hidden", "true");
+        transferStage.classList.remove("visible");
+        transferStage.setAttribute("aria-hidden", "true");
+        paypalStage.classList.remove("visible");
+        paypalStage.setAttribute("aria-hidden", "true");
+        cardStage.setAttribute("aria-hidden", "false");
+        cardStage.classList.remove("visible");
+        window.requestAnimationFrame(function () {
+          cardStage.classList.add("visible");
+          document.getElementById("card-back-button").focus();
+        });
+      }
+
+      function showPaypalStage() {
+        const total = updateOrderSummary();
+        document.getElementById("paypal-total").textContent = formatPrice(total);
+        document.getElementById("paypal-delivery-summary").textContent = deliverySummary;
+        document.getElementById("paypal-status").textContent =
+          "Demostración: falta configurar el enlace de checkout de PayPal.";
+        checkoutContent.setAttribute("aria-hidden", "true");
+        deliveryStage.classList.remove("visible");
+        deliveryStage.setAttribute("aria-hidden", "true");
+        transferStage.classList.remove("visible");
+        transferStage.setAttribute("aria-hidden", "true");
+        cardStage.classList.remove("visible");
+        cardStage.setAttribute("aria-hidden", "true");
+        paypalStage.setAttribute("aria-hidden", "false");
+        paypalStage.classList.remove("visible");
+        window.requestAnimationFrame(function () {
+          paypalStage.classList.add("visible");
+          document.getElementById("paypal-back-button").focus();
+        });
+      }
+
+      function showDeliveryStage() {
+        checkoutContent.setAttribute("aria-hidden", "true");
+        transferStage.classList.remove("visible");
+        transferStage.setAttribute("aria-hidden", "true");
+        paypalStage.classList.remove("visible");
+        paypalStage.setAttribute("aria-hidden", "true");
+        cardStage.classList.remove("visible");
+        cardStage.setAttribute("aria-hidden", "true");
+        deliveryStage.setAttribute("aria-hidden", "false");
+        deliveryStage.classList.remove("visible");
+        window.requestAnimationFrame(function () {
+          deliveryStage.classList.add("visible");
+          document.getElementById("delivery-back-button").focus();
+        });
+      }
+
+      function continueToSelectedPayment() {
+        if (selectedPayment === "Mercado Pago") {
+          showTransferStage();
+          return;
+        }
+        if (selectedPayment === "Tarjeta de crédito") {
+          showCardStage();
+          return;
+        }
+        if (selectedPayment === "PayPal") {
+          showPaypalStage();
+          return;
+        }
+        throw new Error("No hay un método de pago válido seleccionado.");
+      }
+
+      document.querySelectorAll(".product-buy").forEach(function (button) {
+        button.addEventListener("click", function () {
+          selectedProduct = products[button.dataset.product];
+          selectedPayment = null;
+          clearCardForm();
+          resetDeliveryForm();
+          document.getElementById("order-image").src = selectedProduct.image;
+          document.getElementById("order-image").alt = selectedProduct.alt;
+          document.getElementById("order-name").textContent = selectedProduct.name;
+          document.getElementById("order-description").textContent = selectedProduct.description;
+          document.getElementById("order-price").textContent = formatPrice(selectedProduct.price);
+          secondPairCheckbox.checked = false;
+          cleanerCheckbox.checked = false;
+          secondPairSelect.textContent = "";
+          Object.keys(products).forEach(function (productId) {
+            const product = products[productId];
+            if (productId !== button.dataset.product) {
+              const option = document.createElement("option");
+              option.value = productId;
+              option.textContent = product.name + " · " + formatPrice(product.price);
+              secondPairSelect.appendChild(option);
+            }
+          });
+          updateOrderSummary();
+          document.querySelectorAll(".payment-option").forEach(function (option) {
+            option.classList.remove("selected");
+            option.setAttribute("aria-checked", "false");
+          });
+          feedback.classList.remove("visible");
+          checkoutContent.setAttribute("aria-hidden", "false");
+          deliveryStage.classList.remove("visible");
+          deliveryStage.setAttribute("aria-hidden", "true");
+          transferStage.classList.remove("visible");
+          transferStage.setAttribute("aria-hidden", "true");
+          paypalStage.classList.remove("visible");
+          paypalStage.setAttribute("aria-hidden", "true");
+          cardStage.classList.remove("visible");
+          cardStage.setAttribute("aria-hidden", "true");
+          document.body.classList.add("checkout-open");
+          checkout.setAttribute("aria-hidden", "false");
+          document.getElementById("back-button").focus();
+        });
+      });
+
+      document.getElementById("back-button").addEventListener("click", closeCheckout);
+      document.getElementById("delivery-back-button").addEventListener("click", function () {
+        deliveryStage.classList.remove("visible");
+        deliveryStage.setAttribute("aria-hidden", "true");
+        checkoutContent.setAttribute("aria-hidden", "false");
+        const selectedOption = document.querySelector('[data-payment="' + selectedPayment + '"]');
+        if (selectedOption) {
+          selectedOption.focus();
+        }
+      });
+      deliveryForm.querySelectorAll('input[name="delivery-type"]').forEach(function (radio) {
+        radio.addEventListener("change", updateDeliveryType);
+      });
+      deliveryForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const recipient = document.getElementById("delivery-recipient").value.trim();
+        const deliveryType = deliveryForm.elements["delivery-type"].value;
+        if (deliveryType === "home") {
+          const street = document.getElementById("delivery-street").value.trim();
+          const number = document.getElementById("delivery-number").value.trim();
+          const apartment = document.getElementById("delivery-apartment").value.trim();
+          const city = document.getElementById("delivery-city").value.trim();
+          const province = document.getElementById("delivery-province").value.trim();
+          const postalCode = document.getElementById("delivery-postal-code").value.trim();
+          deliverySummary = "Envío a domicilio para " + recipient + ": " + street + " " + number +
+            (apartment ? ", " + apartment : "") + ", " + city + ", " + province + " (CP " + postalCode + ").";
+        } else {
+          const branch = document.getElementById("delivery-branch-name").value.trim();
+          const city = document.getElementById("delivery-branch-city").value.trim();
+          const postalCode = document.getElementById("delivery-branch-postal-code").value.trim();
+          deliverySummary = "Retiro en sucursal para " + recipient + ": " + branch + ", " + city +
+            " (CP " + postalCode + ").";
+        }
+        continueToSelectedPayment();
+      });
+      secondPairCheckbox.addEventListener("change", updateOrderSummary);
+      secondPairSelect.addEventListener("change", updateOrderSummary);
+      cleanerCheckbox.addEventListener("change", updateOrderSummary);
+      const useSecondCard = document.getElementById("use-second-card");
+      const secondCardPanel = document.getElementById("second-card-panel");
+      const secondCardAmount = document.getElementById("second-card-amount");
+      const useThirdCard = document.getElementById("use-third-card");
+      const thirdCardPanel = document.getElementById("third-card-panel");
+      const thirdCardToggle = document.getElementById("third-card-toggle");
+      const thirdCardAmount = document.getElementById("third-card-amount");
+
+      function parseCardAmount(value) {
+        const digits = String(value).replace(/[^\d]/g, "");
+        return Number(digits || 0);
+      }
+
+      function updateSecondCardSplit() {
+        if (!useSecondCard.checked) {
+          return;
+        }
+        const secondAmount = parseCardAmount(secondCardAmount.value);
+        const thirdAmount = useThirdCard.checked ? parseCardAmount(thirdCardAmount.value) : 0;
+        const firstAmount = Math.max(selectedCardTotal - secondAmount - thirdAmount, 0);
+        document.getElementById("first-card-amount").textContent = formatPrice(firstAmount);
+        document.getElementById("second-card-split-amount").textContent = formatPrice(secondAmount);
+        document.getElementById("third-card-split-summary").hidden = !useThirdCard.checked;
+        document.getElementById("third-card-split-amount").textContent = formatPrice(thirdAmount);
+      }
+
+      useSecondCard.addEventListener("change", function () {
+        secondCardPanel.hidden = !useSecondCard.checked;
+        thirdCardToggle.hidden = !useSecondCard.checked;
+        secondCardPanel.querySelectorAll("input").forEach(function (input) {
+          input.required = useSecondCard.checked;
+        });
+        if (useSecondCard.checked) {
+          if (!secondCardAmount.value && selectedCardTotal) {
+            secondCardAmount.value = String(Math.round(selectedCardTotal / 2));
+          }
+        } else {
+          useThirdCard.checked = false;
+          thirdCardPanel.hidden = true;
+          thirdCardAmount.value = "";
+          thirdCardPanel.querySelectorAll("input").forEach(function (input) {
+            input.required = false;
+            input.value = "";
+          });
+        }
+        updateSecondCardSplit();
+      });
+
+      secondCardAmount.addEventListener("input", updateSecondCardSplit);
+      useThirdCard.addEventListener("change", function () {
+        thirdCardPanel.hidden = !useThirdCard.checked;
+        thirdCardPanel.querySelectorAll("input").forEach(function (input) {
+          input.required = useThirdCard.checked;
+        });
+        if (useThirdCard.checked && selectedCardTotal) {
+          const thirdOfTotal = Math.round(selectedCardTotal / 3);
+          secondCardAmount.value = String(thirdOfTotal);
+          thirdCardAmount.value = String(thirdOfTotal);
+        }
+        updateSecondCardSplit();
+      });
+      thirdCardAmount.addEventListener("input", updateSecondCardSplit);
+
+      document.querySelectorAll(".payment-option").forEach(function (option) {
+        option.addEventListener("click", function () {
+          selectedPayment = option.dataset.payment;
+          document.querySelectorAll(".payment-option").forEach(function (item) {
+            const isSelected = item === option;
+            item.classList.toggle("selected", isSelected);
+            item.setAttribute("aria-checked", String(isSelected));
+          });
+          feedback.classList.remove("visible");
+        });
+      });
+      document.getElementById("payment-back-button").addEventListener("click", function () {
+        transferStage.classList.remove("visible");
+        transferStage.setAttribute("aria-hidden", "true");
+        checkoutContent.setAttribute("aria-hidden", "false");
+        document.querySelector('[data-payment="Mercado Pago"]').focus();
+      });
+      document.getElementById("paypal-back-button").addEventListener("click", function () {
+        paypalStage.classList.remove("visible");
+        paypalStage.setAttribute("aria-hidden", "true");
+        checkoutContent.setAttribute("aria-hidden", "false");
+        document.querySelector('[data-payment="PayPal"]').focus();
+      });
+      document.getElementById("paypal-checkout-button").addEventListener("click", function () {
+        document.getElementById("paypal-status").textContent =
+          "El checkout real se habilitará al configurar el enlace de cobro de tu cuenta PayPal.";
+      });
+      document.getElementById("card-back-button").addEventListener("click", function () {
+        cardStage.classList.remove("visible");
+        cardStage.setAttribute("aria-hidden", "true");
+        clearCardForm();
+        checkoutContent.setAttribute("aria-hidden", "false");
+        document.querySelector('[data-payment="Tarjeta de crédito"]').focus();
+      });
+      document.querySelectorAll('input[name="installments"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          selectedInstallment = Number(radio.value);
+          document.querySelectorAll(".installment-option").forEach(function (option) {
+            option.classList.toggle("selected", option.contains(radio));
+          });
+          const basePrice = updateOrderSummary();
+          const financedTotal = calculateInstallmentTotal(basePrice, selectedInstallment);
+          selectedCardTotal = financedTotal;
+          document.getElementById("card-total").textContent = formatPrice(financedTotal);
+          document.getElementById("installment-result").textContent = selectedInstallment === 1
+            ? "Pagás el total en 1 cuota: " + formatInstallmentPrice(financedTotal) + ", sin recargo."
+            : "Pagás " + selectedInstallment + " cuotas de " +
+              formatInstallmentPrice(financedTotal / selectedInstallment) + ".";
+          if (useSecondCard.checked) {
+            if (useThirdCard.checked) {
+              const thirdOfTotal = Math.round(financedTotal / 3);
+              secondCardAmount.value = String(thirdOfTotal);
+              thirdCardAmount.value = String(thirdOfTotal);
+            } else {
+              secondCardAmount.value = String(Math.round(financedTotal / 2));
+            }
+            updateSecondCardSplit();
+          }
+        });
+      });
+      cardForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!selectedInstallment) {
+          document.getElementById("card-form-status").textContent = "Elegí primero la cantidad de cuotas.";
+          return;
+        }
+        if (useSecondCard.checked) {
+          const secondAmount = parseCardAmount(secondCardAmount.value);
+          const thirdAmount = useThirdCard.checked ? parseCardAmount(thirdCardAmount.value) : 0;
+          const firstAmount = selectedCardTotal - secondAmount - thirdAmount;
+          if (secondAmount <= 0 || (useThirdCard.checked && thirdAmount <= 0) || firstAmount <= 0 ||
+              secondAmount + thirdAmount >= selectedCardTotal) {
+            document.getElementById("card-form-status").textContent =
+              "Los importes deben ser mayores a $0 y sumar exactamente el total entre las tarjetas.";
+            (useThirdCard.checked ? thirdCardAmount : secondCardAmount).focus();
+            return;
+          }
+        }
+        const cardCount = useThirdCard.checked ? 3 : useSecondCard.checked ? 2 : 1;
+        cardForm.reset();
+        useSecondCard.checked = false;
+        useThirdCard.checked = false;
+        secondCardPanel.hidden = true;
+        thirdCardToggle.hidden = true;
+        thirdCardPanel.hidden = true;
+        secondCardPanel.querySelectorAll("input").forEach(function (input) {
+          input.required = false;
+        });
+        thirdCardPanel.querySelectorAll("input").forEach(function (input) {
+          input.required = false;
+        });
+        document.getElementById("card-form-status").textContent =
+          cardCount === 3
+            ? "No se realizó ningún cobro. Conectá una pasarela segura para habilitar pagos con tres tarjetas."
+            : cardCount === 2
+              ? "No se realizó ningún cobro. Conectá una pasarela segura para habilitar pagos con dos tarjetas."
+              : "No se realizó ningún cobro. Conectá una pasarela segura para habilitar pagos reales con tarjeta.";
+      });
+      document.getElementById("copy-alias").addEventListener("click", function () {
+        const status = document.getElementById("transfer-status");
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          status.textContent = "No se pudo copiar automáticamente. Seleccioná el alias para copiarlo manualmente.";
+          return;
+        }
+        navigator.clipboard.writeText(document.getElementById("payment-alias").textContent).then(function () {
+          status.textContent = "Alias copiado.";
+        }).catch(function () {
+          status.textContent = "No se pudo copiar automáticamente. Seleccioná el alias para copiarlo manualmente.";
+        });
+      });
+      document.getElementById("continue-button").addEventListener("click", function () {
+        if (!selectedPayment) {
+          toast.textContent = "Elegí un método de pago para continuar.";
+          toast.classList.add("visible");
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(function () { toast.classList.remove("visible"); }, 2800);
+          return;
+        }
+        showDeliveryStage();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && document.body.classList.contains("checkout-open")) {
+          closeCheckout();
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
